@@ -1,0 +1,122 @@
+/* ==========================================================================
+   MediCore HIS — Design Tokens (derived from DESIGN-ibm.md / Carbon System)
+   Flat 0px geometry, IBM Blue (#0f62fe) single accent, IBM Plex Sans, 4px grid.
+   ========================================================================== */
+
+:root {
+  /* Brand & Accent */
+  --mc-primary: #0f62fe;
+  --mc-on-primary: #ffffff;
+  --mc-blue-60: #0043ce;
+  --mc-blue-80: #002d9c;
+  --mc-blue-hover: #0050e6;
+  --mc-blue-subtle: #edf5ff;
+
+  /* Ink / Text */
+  --mc-ink: #161616;
+  --mc-ink-muted: #525252;
+  --mc-ink-subtle: #8c8c8c;
+  --mc-inverse-ink: #ffffff;
+  --mc-inverse-ink-muted: #c6c6c6;
+
+  /* Surfaces & Canvas */
+  --mc-canvas: #ffffff;
+  --mc-surface-1: #f4f4f4;
+  --mc-surface-2: #e0e0e0;
+  --mc-surface-hover: #e8e8e8;
+  --mc-inverse-canvas: #161616;
+  --mc-inverse-surface-1: #262626;
+  --mc-inverse-surface-2: #393939;
+
+  /* Borders / Hairlines */
+  --mc-hairline: #e0e0e0;
+  --mc-hairline-strong: #161616;
+  --mc-border-subtle: #c6c6c6;
+
+  /* Semantic Status (Carbon) */
+  --mc-success: #24a148;
+  --mc-success-bg: #defbe6;
+  --mc-success-ink: #0e6027;
+
+  --mc-warning: #f1c21b;
+  --mc-warning-bg: #fcf4d6;
+  --mc-warning-ink: #684e00;
+
+  --mc-error: #da1e28;
+  --mc-error-bg: #fff1f1;
+  --mc-error-ink: #a2191f;
+
+  --mc-info: #0f62fe;
+  --mc-info-bg: #edf5ff;
+  --mc-info-ink: #0043ce;
+
+  /* Typography */
+  --mc-font-sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mc-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --mc-text-display-xl: 4.75rem;   /* 76px */
+  --mc-text-display-lg: 3.75rem;   /* 60px */
+  --mc-text-display-md: 2.625rem;  /* 42px */
+  --mc-text-headline: 2rem;        /* 32px */
+  --mc-text-card-title: 1.5rem;    /* 24px */
+  --mc-text-subhead: 1.25rem;      /* 20px */
+  --mc-text-body-lg: 1.125rem;     /* 18px */
+  --mc-text-body: 1rem;            /* 16px */
+  --mc-text-body-sm: 0.875rem;     /* 14px */
+  --mc-text-caption: 0.75rem;      /* 12px */
+
+  --mc-weight-light: 300;
+  --mc-weight-regular: 400;
+  --mc-weight-semibold: 600;
+
+  --mc-lh-display: 1.17;
+  --mc-lh-headline: 1.25;
+  --mc-lh-title: 1.33;
+  --mc-lh-subhead: 1.40;
+  --mc-lh-body: 1.50;
+  --mc-lh-compact: 1.29;
+
+  --mc-tracking-body: 0.16px;
+  --mc-tracking-caption: 0.32px;
+
+  /* Spacing (4px Carbon Grid) */
+  --mc-space-xxs: 4px;
+  --mc-space-xs: 8px;
+  --mc-space-sm: 12px;
+  --mc-space-md: 16px;
+  --mc-space-lg: 24px;
+  --mc-space-xl: 32px;
+  --mc-space-xxl: 48px;
+  --mc-space-section: 96px;
+
+  /* Shapes (Flat Carbon 0px default) */
+  --mc-radius-none: 0px;
+  --mc-radius-xs: 2px;
+  --mc-radius-sm: 4px;
+
+  /* Elevation (Hairline & surface change; no drop shadows on cards) */
+  --mc-shadow-none: none;
+  --mc-shadow-overlay: 0 2px 6px rgba(22, 22, 22, 0.2);
+
+  /* Layout Dimensions */
+  --mc-header-height: 48px;
+  --mc-utility-height: 32px;
+  --mc-sidebar-width: 256px;
+  --mc-sidebar-collapsed-width: 56px;
+  --mc-max-content-width: 1584px;
+
+  /* Z-index Scale */
+  --mc-z-base: 1;
+  --mc-z-sticky: 100;
+  --mc-z-sidebar: 200;
+  --mc-z-header: 300;
+  --mc-z-dropdown: 400;
+  --mc-z-drawer: 500;
+  --mc-z-modal: 600;
+  --mc-z-toast: 700;
+
+  /* Motion (restrained enterprise transitions) */
+  --mc-duration-fast: 110ms;
+  --mc-duration-base: 150ms;
+  --mc-easing: cubic-bezier(0.2, 0, 0.38, 0.9);
+}

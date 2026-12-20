@@ -1,0 +1,42 @@
+/* ==========================================================================
+   MediCore HIS — Utility Classes
+   ========================================================================== */
+
+.mc-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--mc-space-md); }
+.mc-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--mc-space-md); }
+.mc-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--mc-space-md); }
+
+.mc-flex { display: flex; }
+.mc-flex-between { display: flex; align-items: center; justify-content: space-between; gap: var(--mc-space-sm); }
+.mc-flex-wrap { flex-wrap: wrap; }
+.mc-gap-xs { gap: var(--mc-space-xs); }
+.mc-gap-sm { gap: var(--mc-space-sm); }
+.mc-gap-md { gap: var(--mc-space-md); }
+
+.mc-mt-xs { margin-top: var(--mc-space-xs); }
+.mc-mt-sm { margin-top: var(--mc-space-sm); }
+.mc-mt-md { margin-top: var(--mc-space-md); }
+.mc-mt-lg { margin-top: var(--mc-space-lg); }
+.mc-mb-0  { margin-bottom: 0; }
+.mc-mb-xs { margin-bottom: var(--mc-space-xs); }
+.mc-mb-sm { margin-bottom: var(--mc-space-sm); }
+.mc-mb-md { margin-bottom: var(--mc-space-md); }
+.mc-mb-lg { margin-bottom: var(--mc-space-lg); }
+
+.mc-text-muted { color: var(--mc-ink-muted); }
+.mc-text-subtle { color: var(--mc-ink-subtle); }
+.mc-text-error { color: var(--mc-error); }
+.mc-text-success { color: var(--mc-success-ink); }
+.mc-text-right { text-align: right; }
+
+.mc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

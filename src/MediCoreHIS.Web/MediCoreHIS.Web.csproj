@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{8F3A2B1C-4D5E-4F6A-8B9C-1D2E3F4A5B6C}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MediCoreHIS.Web</RootNamespace>
+    <AssemblyName>MediCoreHIS.Web</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44380</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <LangVersion>7.3</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\css\components.css" />
+    <Content Include="Assets\css\layout.css" />
+    <Content Include="Assets\css\reset.css" />
+    <Content Include="Assets\css\responsive.css" />
+    <Content Include="Assets\css\tokens.css" />
+    <Content Include="Assets\css\typography.css" />
+    <Content Include="Assets\css\utilities.css" />
+    <Content Include="Assets\js\app.js" />
+    <Content Include="Assets\js\charts.js" />
+    <Content Include="Assets\js\notifications-signalr.js" />
+    <Content Include="Default.aspx" />
+    <Content Include="Global.asax" />
+    <Content Include="Handlers\NotificationProxyHandler.ashx" />
+    <Content Include="MasterPages\Auth.Master" />
+    <Content Include="MasterPages\Site.Master" />
+    <Content Include="Pages\Administration\AuditLogs.aspx" />
+    <Content Include="Pages\Administration\Organization.aspx" />
+    <Content Include="Pages\Administration\Users.aspx" />
+    <Content Include="Pages\Appointments\Default.aspx" />
+    <Content Include="Pages\Authentication\ChangePassword.aspx" />
+    <Content Include="Pages\Authentication\Login.aspx" />
+    <Content Include="Pages\Billing\Default.aspx" />
+    <Content Include="Pages\Clinical\Default.aspx" />
+    <Content Include="Pages\Dashboard\Default.aspx" />
+    <Content Include="Pages\Errors\Forbidden.aspx" />
+    <Content Include="Pages\Errors\NotFound.aspx" />
+    <Content Include="Pages\Errors\ServerError.aspx" />
+    <Content Include="Pages\Helpdesk\Default.aspx" />
+    <Content Include="Pages\Inventory\Default.aspx" />
+    <Content Include="Pages\Laboratory\Default.aspx" />
+    <Content Include="Pages\MedicalRecords\Default.aspx" />
+    <Content Include="Pages\Notifications\Default.aspx" />
+    <Content Include="Pages\Patients\Default.aspx" />
+    <Content Include="Pages\Patients\Detail.aspx" />
+    <Content Include="Pages\Pharmacy\Default.aspx" />
+    <Content Include="Pages\Queue\Default.aspx" />
+    <Content Include="Pages\Radiology\Default.aspx" />
+    <Content Include="Pages\Reports\Default.aspx" />
+    <Content Include="UserControls\AlertBanner.ascx" />
+    <Content Include="UserControls\EmptyState.ascx" />
+    <Content Include="UserControls\PageHeader.ascx" />
+    <Content Include="UserControls\Pagination.ascx" />
+    <Content Include="UserControls\PatientBanner.ascx" />
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <Content Include="Web.config" />
+    <Content Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Configuration\AppSettings.cs" />
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\BasePage.cs" />
+    <Compile Include="Helpers\FormatHelper.cs" />
+    <Compile Include="MasterPages\Auth.Master.cs">
+      <DependentUpon>MasterPages\Auth.Master</DependentUpon>
+    </Compile>
+    <Compile Include="MasterPages\Site.Master.cs">
+      <DependentUpon>MasterPages\Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AuthModels.cs" />
+    <Compile Include="Models\BillingModels.cs" />
+    <Compile Include="Models\ClinicalModels.cs" />
+    <Compile Include="Models\CommonModels.cs" />
+    <Compile Include="Models\HelpdeskReportModels.cs" />
+    <Compile Include="Models\LabRadiologyModels.cs" />
+    <Compile Include="Models\OrganizationModels.cs" />
+    <Compile Include="Models\PharmacyModels.cs" />
+    <Compile Include="Models\VisitModels.cs" />
+    <Compile Include="Pages\Administration\AuditLogs.aspx.cs">
+      <DependentUpon>Pages\Administration\AuditLogs.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Administration\Organization.aspx.cs">
+      <DependentUpon>Pages\Administration\Organization.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Administration\Users.aspx.cs">
+      <DependentUpon>Pages\Administration\Users.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Appointments\Default.aspx.cs">
+      <DependentUpon>Pages\Appointments\Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Authentication\ChangePassword.aspx.cs">
+      <DependentUpon>Pages\Authentication\ChangePassword.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Authentication\Login.aspx.cs">
+      <DependentUpon>Pages\Authentication\Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Billing\Default.aspx.cs">
+      <DependentUpon>Pages\Billing\Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Clinical\Default.aspx.cs">
+      <DependentUpon>Pages\Clinical\Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Dashboard\Default.aspx.cs">
+      <DependentUpon>Pages\Dashboard\Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Helpdesk\Default.aspx.cs">
+      <DependentUpon>Pages\Helpdesk\Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Inventory\Default.aspx.cs">
+      <DependentUpon>Pages\Inventory\Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Laboratory\Default.aspx.cs">
+      <DependentUpon>Pages\Laboratory\Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\MedicalRecords\Default.aspx.cs">
+      <DependentUpon>Pages\MedicalRecords\Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Notifications\Default.aspx.cs">
+      <DependentUpon>Pages\Notifications\Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Patients\Default.aspx.cs">
+      <DependentUpon>Pages\Patients\Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Patients\Detail.aspx.cs">
+      <DependentUpon>Pages\Patients\Detail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Pharmacy\Default.aspx.cs">
+      <DependentUpon>Pages\Pharmacy\Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Queue\Default.aspx.cs">
+      <DependentUpon>Pages\Queue\Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Radiology\Default.aspx.cs">
+      <DependentUpon>Pages\Radiology\Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Reports\Default.aspx.cs">
+      <DependentUpon>Pages\Reports\Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\Api\ApiClient.cs" />
+    <Compile Include="Services\Api\AuthApiService.cs" />
+    <Compile Include="Services\Api\BillingApiService.cs" />
+    <Compile Include="Services\Api\ClinicalApiService.cs" />
+    <Compile Include="Services\Api\LabRadiologyApiService.cs" />
+    <Compile Include="Services\Api\OperationsApiService.cs" />
+    <Compile Include="Services\Api\OrganizationApiService.cs" />
+    <Compile Include="Services\Api\PharmacyApiService.cs" />
+    <Compile Include="Services\Api\VisitApiService.cs" />
+    <Compile Include="Services\Authentication\SessionAuthStore.cs" />
+    <Compile Include="Services\Authorization\PermissionService.cs" />
+    <Compile Include="UserControls\AlertBanner.ascx.cs">
+      <DependentUpon>UserControls\AlertBanner.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\EmptyState.ascx.cs">
+      <DependentUpon>UserControls\EmptyState.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\PageHeader.ascx.cs">
+      <DependentUpon>UserControls\PageHeader.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\Pagination.ascx.cs">
+      <DependentUpon>UserControls\Pagination.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\PatientBanner.ascx.cs">
+      <DependentUpon>UserControls\PatientBanner.ascx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="Exists('$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets')" />
+</Project>

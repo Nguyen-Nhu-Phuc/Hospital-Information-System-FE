@@ -1,0 +1,100 @@
+/* ==========================================================================
+   MediCore HIS — Typography Scale (IBM Plex Sans / Carbon)
+   Display sizes use light weight 300; body uses 400 with 0.16px tracking.
+   ========================================================================== */
+
+.mc-display-md {
+  font-size: var(--mc-text-display-md);
+  font-weight: var(--mc-weight-light);
+  line-height: 1.20;
+  letter-spacing: 0;
+  color: var(--mc-ink);
+  margin: 0;
+}
+
+.mc-headline {
+  font-size: var(--mc-text-headline);
+  font-weight: var(--mc-weight-regular);
+  line-height: var(--mc-lh-headline);
+  letter-spacing: 0;
+  color: var(--mc-ink);
+  margin: 0;
+}
+
+.mc-page-title {
+  font-size: var(--mc-text-card-title);
+  font-weight: var(--mc-weight-regular);
+  line-height: var(--mc-lh-title);
+  letter-spacing: 0;
+  color: var(--mc-ink);
+  margin: 0;
+}
+
+.mc-section-title {
+  font-size: var(--mc-text-subhead);
+  font-weight: var(--mc-weight-regular);
+  line-height: var(--mc-lh-subhead);
+  color: var(--mc-ink);
+  margin: 0;
+}
+
+.mc-card-title {
+  font-size: var(--mc-text-body);
+  font-weight: var(--mc-weight-semibold);
+  line-height: var(--mc-lh-compact);
+  letter-spacing: var(--mc-tracking-body);
+  color: var(--mc-ink);
+  margin: 0;
+}
+
+.mc-eyebrow {
+  font-size: var(--mc-text-body-sm);
+  font-weight: var(--mc-weight-regular);
+  line-height: var(--mc-lh-compact);
+  letter-spacing: var(--mc-tracking-body);
+  color: var(--mc-ink-muted);
+  margin: 0;
+}
+
+.mc-body {
+  font-size: var(--mc-text-body);
+  font-weight: var(--mc-weight-regular);
+  line-height: var(--mc-lh-body);
+  letter-spacing: var(--mc-tracking-body);
+  color: var(--mc-ink);
+}
+
+.mc-body-sm {
+  font-size: var(--mc-text-body-sm);
+  font-weight: var(--mc-weight-regular);
+  line-height: var(--mc-lh-compact);
+  letter-spacing: var(--mc-tracking-body);
+  color: var(--mc-ink);
+}
+
+.mc-body-emphasis {
+  font-size: var(--mc-text-body-sm);
+  font-weight: var(--mc-weight-semibold);
+  line-height: var(--mc-lh-compact);
+  letter-spacing: var(--mc-tracking-body);
+  color: var(--mc-ink);
+}
+
+.mc-caption {
+  font-size: var(--mc-text-caption);
+  font-weight: var(--mc-weight-regular);
+  line-height: var(--mc-lh-title);
+  letter-spacing: var(--mc-tracking-caption);
+  color: var(--mc-ink-muted);
+}
+
+.mc-mono {
+  font-family: var(--mc-font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+}
+
+.mc-numeric {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}

@@ -1,0 +1,75 @@
+/* ==========================================================================
+   MediCore HIS — Reset & Base Normalization
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--mc-font-sans);
+  font-size: var(--mc-text-body-sm);
+  font-weight: var(--mc-weight-regular);
+  line-height: var(--mc-lh-compact);
+  letter-spacing: var(--mc-tracking-body);
+  color: var(--mc-ink);
+  background-color: var(--mc-surface-1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Override Bootstrap rounded defaults to enforce Carbon flat 0px geometry */
+.btn,
+.form-control,
+.form-select,
+.card,
+.modal-content,
+.dropdown-menu,
+.alert,
+.badge,
+.page-link,
+.nav-tabs .nav-link,
+.input-group-text {
+  border-radius: var(--mc-radius-none) !important;
+}
+
+a {
+  color: var(--mc-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--mc-blue-60);
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--mc-primary);
+  outline-offset: -2px;
+}
+
+img,
+svg {
+  vertical-align: middle;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--mc-hairline);
+  margin: var(--mc-space-md) 0;
+}

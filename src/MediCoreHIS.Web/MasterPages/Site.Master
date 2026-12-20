@@ -1,0 +1,201 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="MediCoreHIS.Web.MasterPages.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><asp:ContentPlaceHolder ID="TitleContent" runat="server">MediCore HIS</asp:ContentPlaceHolder></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-utilities.min.css" rel="stylesheet" />
+    <link href="~/Assets/css/tokens.css" rel="stylesheet" runat="server" />
+    <link href="~/Assets/css/reset.css" rel="stylesheet" runat="server" />
+    <link href="~/Assets/css/typography.css" rel="stylesheet" runat="server" />
+    <link href="~/Assets/css/layout.css" rel="stylesheet" runat="server" />
+    <link href="~/Assets/css/components.css" rel="stylesheet" runat="server" />
+    <link href="~/Assets/css/utilities.css" rel="stylesheet" runat="server" />
+    <link href="~/Assets/css/responsive.css" rel="stylesheet" runat="server" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <a class="mc-skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+    <form id="mainForm" runat="server" class="mc-shell">
+        <header class="mc-header" role="banner">
+            <div class="mc-header-left">
+                <button type="button" id="mcSidebarToggle" class="mc-sidebar-toggle" aria-label="Thu gọn hoặc mở thanh điều hướng" aria-expanded="true" aria-controls="mcSidebar">
+                    <i data-lucide="menu" aria-hidden="true"></i>
+                </button>
+                <a class="mc-brand" href="<%= ResolveUrl("~/Pages/Dashboard/Default.aspx") %>">
+                    <span class="mc-brand-mark" aria-hidden="true">M</span>
+                    <span>MediCore <span class="mc-brand-sub">HIS</span></span>
+                </a>
+                <asp:Panel ID="pnlGlobalSearch" runat="server" CssClass="mc-header-search" DefaultButton="btnQuickPatientSearch">
+                    <asp:TextBox ID="txtQuickPatientSearch" runat="server" placeholder="Tìm nhanh mã / tên bệnh nhân..." aria-label="Tìm nhanh bệnh nhân" />
+                    <asp:Button ID="btnQuickPatientSearch" runat="server" Text="Tìm" CssClass="mc-sr-only" OnClick="btnQuickPatientSearch_Click" />
+                </asp:Panel>
+            </div>
+
+            <div class="mc-header-right">
+                <asp:Panel ID="pnlDeptMeta" runat="server" CssClass="mc-header-meta" Visible="false">
+                    <i data-lucide="building-2" width="14" height="14" aria-hidden="true"></i>
+                    <asp:Literal ID="litDepartmentLabel" runat="server" />
+                </asp:Panel>
+
+                <a class="mc-header-icon-btn" href="<%= ResolveUrl("~/Pages/Notifications/Default.aspx") %>" aria-label="Trung tâm thông báo">
+                    <i data-lucide="bell" width="18" height="18" aria-hidden="true"></i>
+                    <span id="mcNotifBadge" class="mc-notif-badge" style="display:none;" aria-live="polite"></span>
+                </a>
+
+                <div class="mc-user-chip">
+                    <div>
+                        <div class="mc-user-name"><asp:Literal ID="litUserEmail" runat="server" /></div>
+                        <div class="mc-user-role"><asp:Literal ID="litUserRoles" runat="server" /></div>
+                    </div>
+                </div>
+
+                <a class="mc-header-icon-btn" href="<%= ResolveUrl("~/Pages/Authentication/ChangePassword.aspx") %>" title="Đổi mật khẩu" aria-label="Đổi mật khẩu">
+                    <i data-lucide="key-round" width="16" height="16" aria-hidden="true"></i>
+                </a>
+
+                <asp:LinkButton ID="lnkLogout" runat="server" CssClass="mc-btn mc-btn-ghost mc-btn-sm" OnClick="lnkLogout_Click" CausesValidation="false">
+                    <i data-lucide="log-out" width="14" height="14" aria-hidden="true"></i>
+                    <span>Đăng xuất</span>
+                </asp:LinkButton>
+            </div>
+        </header>
+
+        <div class="mc-body-wrap">
+            <div id="mcSidebarBackdrop" class="mc-sidebar-backdrop" aria-hidden="true"></div>
+            <nav id="mcSidebar" class="mc-sidebar" aria-label="Điều hướng chính">
+                <!-- Tổng quan -->
+                <div class="mc-nav-group">
+                    <div class="mc-nav-group-label">Tổng quan</div>
+                    <ul class="mc-nav-list">
+                        <li><a class="mc-nav-link <%= NavClass("dashboard") %>" href="<%= ResolveUrl("~/Pages/Dashboard/Default.aspx") %>"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span class="mc-nav-text">Bảng điều khiển</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- Tiếp nhận -->
+                <asp:PlaceHolder ID="phNavReception" runat="server">
+                    <div class="mc-nav-group">
+                        <div class="mc-nav-group-label">Tiếp nhận</div>
+                        <ul class="mc-nav-list">
+                            <asp:PlaceHolder ID="phNavPatients" runat="server">
+                                <li><a class="mc-nav-link <%= NavClass("patients") %>" href="<%= ResolveUrl("~/Pages/Patients/Default.aspx") %>"><i data-lucide="users" aria-hidden="true"></i><span class="mc-nav-text">Quản lý bệnh nhân</span></a></li>
+                            </asp:PlaceHolder>
+                            <asp:PlaceHolder ID="phNavAppointments" runat="server">
+                                <li><a class="mc-nav-link <%= NavClass("appointments") %>" href="<%= ResolveUrl("~/Pages/Appointments/Default.aspx") %>"><i data-lucide="calendar" aria-hidden="true"></i><span class="mc-nav-text">Lịch khám</span></a></li>
+                            </asp:PlaceHolder>
+                            <asp:PlaceHolder ID="phNavQueue" runat="server">
+                                <li><a class="mc-nav-link <%= NavClass("queue") %>" href="<%= ResolveUrl("~/Pages/Queue/Default.aspx") %>"><i data-lucide="list-ordered" aria-hidden="true"></i><span class="mc-nav-text">Hàng đợi &amp; Tiếp nhận</span></a></li>
+                            </asp:PlaceHolder>
+                        </ul>
+                    </div>
+                </asp:PlaceHolder>
+
+                <!-- Lâm sàng -->
+                <asp:PlaceHolder ID="phNavClinical" runat="server">
+                    <div class="mc-nav-group">
+                        <div class="mc-nav-group-label">Lâm sàng</div>
+                        <ul class="mc-nav-list">
+                            <asp:PlaceHolder ID="phNavExam" runat="server">
+                                <li><a class="mc-nav-link <%= NavClass("clinical") %>" href="<%= ResolveUrl("~/Pages/Clinical/Default.aspx") %>"><i data-lucide="stethoscope" aria-hidden="true"></i><span class="mc-nav-text">Khám bệnh</span></a></li>
+                                <li><a class="mc-nav-link <%= NavClass("emr") %>" href="<%= ResolveUrl("~/Pages/MedicalRecords/Default.aspx") %>"><i data-lucide="file-text" aria-hidden="true"></i><span class="mc-nav-text">Hồ sơ bệnh án</span></a></li>
+                            </asp:PlaceHolder>
+                            <asp:PlaceHolder ID="phNavLab" runat="server">
+                                <li><a class="mc-nav-link <%= NavClass("laboratory") %>" href="<%= ResolveUrl("~/Pages/Laboratory/Default.aspx") %>"><i data-lucide="flask-conical" aria-hidden="true"></i><span class="mc-nav-text">Xét nghiệm</span></a></li>
+                            </asp:PlaceHolder>
+                            <asp:PlaceHolder ID="phNavRadiology" runat="server">
+                                <li><a class="mc-nav-link <%= NavClass("radiology") %>" href="<%= ResolveUrl("~/Pages/Radiology/Default.aspx") %>"><i data-lucide="scan-line" aria-hidden="true"></i><span class="mc-nav-text">Chẩn đoán hình ảnh</span></a></li>
+                            </asp:PlaceHolder>
+                        </ul>
+                    </div>
+                </asp:PlaceHolder>
+
+                <!-- Dược và kho -->
+                <asp:PlaceHolder ID="phNavPharmacy" runat="server">
+                    <div class="mc-nav-group">
+                        <div class="mc-nav-group-label">Dược và kho</div>
+                        <ul class="mc-nav-list">
+                            <li><a class="mc-nav-link <%= NavClass("pharmacy") %>" href="<%= ResolveUrl("~/Pages/Pharmacy/Default.aspx") %>"><i data-lucide="pill" aria-hidden="true"></i><span class="mc-nav-text">Danh mục &amp; Đơn thuốc</span></a></li>
+                            <li><a class="mc-nav-link <%= NavClass("inventory") %>" href="<%= ResolveUrl("~/Pages/Inventory/Default.aspx") %>"><i data-lucide="boxes" aria-hidden="true"></i><span class="mc-nav-text">Quản lý kho &amp; Lô thuốc</span></a></li>
+                        </ul>
+                    </div>
+                </asp:PlaceHolder>
+
+                <!-- Tài chính -->
+                <asp:PlaceHolder ID="phNavBilling" runat="server">
+                    <div class="mc-nav-group">
+                        <div class="mc-nav-group-label">Tài chính</div>
+                        <ul class="mc-nav-list">
+                            <li><a class="mc-nav-link <%= NavClass("billing") %>" href="<%= ResolveUrl("~/Pages/Billing/Default.aspx") %>"><i data-lucide="receipt" aria-hidden="true"></i><span class="mc-nav-text">Hóa đơn &amp; Thanh toán</span></a></li>
+                        </ul>
+                    </div>
+                </asp:PlaceHolder>
+
+                <!-- Báo cáo -->
+                <asp:PlaceHolder ID="phNavReports" runat="server">
+                    <div class="mc-nav-group">
+                        <div class="mc-nav-group-label">Báo cáo</div>
+                        <ul class="mc-nav-list">
+                            <li><a class="mc-nav-link <%= NavClass("reports") %>" href="<%= ResolveUrl("~/Pages/Reports/Default.aspx") %>"><i data-lucide="bar-chart-3" aria-hidden="true"></i><span class="mc-nav-text">Báo cáo &amp; Xuất Excel</span></a></li>
+                        </ul>
+                    </div>
+                </asp:PlaceHolder>
+
+                <!-- Quản trị & Hỗ trợ -->
+                <div class="mc-nav-group">
+                    <div class="mc-nav-group-label">Quản trị &amp; Hỗ trợ</div>
+                    <ul class="mc-nav-list">
+                        <asp:PlaceHolder ID="phNavOrg" runat="server">
+                            <li><a class="mc-nav-link <%= NavClass("organization") %>" href="<%= ResolveUrl("~/Pages/Administration/Organization.aspx") %>"><i data-lucide="building" aria-hidden="true"></i><span class="mc-nav-text">Khoa phòng &amp; Dịch vụ</span></a></li>
+                        </asp:PlaceHolder>
+                        <asp:PlaceHolder ID="phNavIdentity" runat="server">
+                            <li><a class="mc-nav-link <%= NavClass("users") %>" href="<%= ResolveUrl("~/Pages/Administration/Users.aspx") %>"><i data-lucide="shield-check" aria-hidden="true"></i><span class="mc-nav-text">Người dùng &amp; Phân quyền</span></a></li>
+                        </asp:PlaceHolder>
+                        <asp:PlaceHolder ID="phNavAudit" runat="server">
+                            <li><a class="mc-nav-link <%= NavClass("audit") %>" href="<%= ResolveUrl("~/Pages/Administration/AuditLogs.aspx") %>"><i data-lucide="scroll-text" aria-hidden="true"></i><span class="mc-nav-text">Nhật ký hệ thống</span></a></li>
+                        </asp:PlaceHolder>
+                        <asp:PlaceHolder ID="phNavHelpdesk" runat="server">
+                            <li><a class="mc-nav-link <%= NavClass("helpdesk") %>" href="<%= ResolveUrl("~/Pages/Helpdesk/Default.aspx") %>"><i data-lucide="life-buoy" aria-hidden="true"></i><span class="mc-nav-text">IT Helpdesk</span></a></li>
+                        </asp:PlaceHolder>
+                        <li><a class="mc-nav-link <%= NavClass("notifications") %>" href="<%= ResolveUrl("~/Pages/Notifications/Default.aspx") %>"><i data-lucide="bell" aria-hidden="true"></i><span class="mc-nav-text">Thông báo</span></a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="mc-main">
+                <main id="main-content" class="mc-workspace" role="main">
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                </main>
+                <footer class="mc-footer" role="contentinfo">
+                    <div><strong>MediCore HIS</strong> — Hệ thống Quản lý Bệnh viện Doanh nghiệp</div>
+                    <div>Môi trường thử nghiệm dùng dữ liệu tổng hợp. Mọi thao tác đều được ghi nhật ký bảo mật phía máy chủ.</div>
+                </footer>
+            </div>
+        </div>
+    </form>
+
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js"></script>
+    <script src="<%= ResolveUrl("~/Assets/js/app.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Assets/js/charts.js") %>"></script>
+    <script src="<%= ResolveUrl("~/Assets/js/notifications-signalr.js") %>"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (window.MediCoreNotifications) {
+          window.MediCoreNotifications.init({
+            enabled: true,
+            unreadCountUrl: "<%= ResolveUrl("~/Handlers/NotificationProxyHandler.ashx?action=unread") %>",
+            accessTokenProviderUrl: "<%= ResolveUrl("~/Handlers/NotificationProxyHandler.ashx?action=hub-token") %>",
+            hubUrl: "<%= MediCoreHIS.Web.Helpers.FormatHelper.Encode(MediCoreHIS.Web.Configuration.AppSettings.SignalRHubUrl) %>"
+          });
+        }
+      });
+    </script>
+    <asp:ContentPlaceHolder ID="ScriptsContent" runat="server" />
+</body>
+</html>

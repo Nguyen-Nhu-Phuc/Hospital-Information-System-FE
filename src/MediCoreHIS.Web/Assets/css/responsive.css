@@ -1,0 +1,60 @@
+/* ==========================================================================
+   MediCore HIS — Responsive Breakpoints (Carbon: 1584 / 1312 / 1056 / 672)
+   Desktop-first enterprise healthcare layout.
+   ========================================================================== */
+
+@media (max-width: 1279px) {
+  .mc-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mc-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mc-clinical-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1023px) {
+  .mc-sidebar {
+    transform: translateX(-100%);
+    width: var(--mc-sidebar-width);
+  }
+  .mc-sidebar.is-mobile-open {
+    transform: translateX(0);
+  }
+  .mc-main,
+  .mc-sidebar.is-collapsed ~ .mc-main {
+    margin-left: 0;
+  }
+  .mc-header-search {
+    display: none;
+  }
+  .mc-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .mc-workspace {
+    padding: var(--mc-space-md);
+  }
+  .mc-kpi-grid,
+  .mc-grid-2,
+  .mc-grid-3,
+  .mc-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .mc-header-meta,
+  .mc-brand-sub {
+    display: none;
+  }
+  .mc-btn,
+  .mc-input,
+  .mc-select {
+    min-height: 44px;
+  }
+  .mc-page-header {
+    align-items: flex-start;
+  }
+}

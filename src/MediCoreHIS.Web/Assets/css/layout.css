@@ -1,0 +1,360 @@
+/* ==========================================================================
+   MediCore HIS — Enterprise Application Shell Layout
+   Fixed 48px white Carbon top-nav, collapsible 256px sidebar, fluid workspace.
+   ========================================================================== */
+
+.mc-skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: var(--mc-primary);
+  color: var(--mc-on-primary);
+  padding: var(--mc-space-xs) var(--mc-space-md);
+  z-index: 9999;
+}
+
+.mc-skip-link:focus {
+  top: 0;
+}
+
+.mc-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Top Header Bar (Carbon 48px white nav with 1px bottom hairline) */
+.mc-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--mc-header-height);
+  background-color: var(--mc-canvas);
+  border-bottom: 1px solid var(--mc-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--mc-space-md) 0 0;
+  z-index: var(--mc-z-header);
+}
+
+.mc-header-left {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+}
+
+.mc-sidebar-toggle {
+  width: var(--mc-header-height);
+  height: var(--mc-header-height);
+  border: 0;
+  border-right: 1px solid var(--mc-hairline);
+  background: transparent;
+  color: var(--mc-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mc-sidebar-toggle:hover {
+  background-color: var(--mc-surface-1);
+}
+
+.mc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mc-space-xs);
+  padding: 0 var(--mc-space-md);
+  height: 100%;
+  color: var(--mc-ink);
+  font-size: var(--mc-text-body-sm);
+  font-weight: var(--mc-weight-semibold);
+  letter-spacing: var(--mc-tracking-body);
+  border-right: 1px solid var(--mc-hairline);
+  white-space: nowrap;
+}
+
+.mc-brand:hover {
+  text-decoration: none;
+  color: var(--mc-ink);
+  background-color: var(--mc-surface-1);
+}
+
+.mc-brand-mark {
+  width: 20px;
+  height: 20px;
+  background-color: var(--mc-primary);
+  color: var(--mc-on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: var(--mc-weight-semibold);
+  flex-shrink: 0;
+}
+
+.mc-brand-sub {
+  font-weight: var(--mc-weight-regular);
+  color: var(--mc-ink-muted);
+}
+
+.mc-header-search {
+  display: flex;
+  align-items: center;
+  margin-left: var(--mc-space-md);
+  width: 280px;
+  max-width: 32vw;
+}
+
+.mc-header-search input {
+  width: 100%;
+  height: 32px;
+  padding: 4px var(--mc-space-sm);
+  background-color: var(--mc-surface-1);
+  border: 0;
+  border-bottom: 1px solid var(--mc-border-subtle);
+  font-size: var(--mc-text-body-sm);
+  color: var(--mc-ink);
+}
+
+.mc-header-search input:focus {
+  border-bottom: 2px solid var(--mc-primary);
+  outline: none;
+}
+
+.mc-header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--mc-space-xs);
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.mc-header-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mc-space-xs);
+  padding: 0 var(--mc-space-sm);
+  height: 32px;
+  background-color: var(--mc-surface-1);
+  border: 1px solid var(--mc-hairline);
+  font-size: var(--mc-text-caption);
+  color: var(--mc-ink-muted);
+}
+
+.mc-header-icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--mc-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mc-header-icon-btn:hover {
+  background-color: var(--mc-surface-1);
+}
+
+.mc-notif-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background-color: var(--mc-error);
+  color: var(--mc-on-primary);
+  font-size: 10px;
+  font-weight: var(--mc-weight-semibold);
+  line-height: 16px;
+  text-align: center;
+}
+
+.mc-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--mc-space-xs);
+  padding: 4px var(--mc-space-sm);
+  border-left: 1px solid var(--mc-hairline);
+  color: var(--mc-ink);
+}
+
+.mc-user-name {
+  font-size: var(--mc-text-caption);
+  font-weight: var(--mc-weight-semibold);
+  line-height: 1.2;
+}
+
+.mc-user-role {
+  font-size: 11px;
+  color: var(--mc-ink-muted);
+  line-height: 1.2;
+}
+
+/* Body Container: Sidebar + Main Workspace */
+.mc-body-wrap {
+  display: flex;
+  flex: 1;
+  margin-top: var(--mc-header-height);
+  min-height: calc(100vh - var(--mc-header-height));
+}
+
+/* Left Sidebar */
+.mc-sidebar {
+  position: fixed;
+  top: var(--mc-header-height);
+  left: 0;
+  bottom: 0;
+  width: var(--mc-sidebar-width);
+  background-color: var(--mc-canvas);
+  border-right: 1px solid var(--mc-hairline);
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: var(--mc-z-sidebar);
+  transition: width var(--mc-duration-base) var(--mc-easing), transform var(--mc-duration-base) var(--mc-easing);
+  padding: var(--mc-space-sm) 0 var(--mc-space-xl);
+}
+
+.mc-sidebar.is-collapsed {
+  width: var(--mc-sidebar-collapsed-width);
+}
+
+.mc-sidebar.is-collapsed .mc-nav-group-label,
+.mc-sidebar.is-collapsed .mc-nav-text {
+  display: none;
+}
+
+.mc-nav-group {
+  margin-bottom: var(--mc-space-sm);
+}
+
+.mc-nav-group-label {
+  padding: var(--mc-space-xs) var(--mc-space-md);
+  font-size: var(--mc-text-caption);
+  font-weight: var(--mc-weight-semibold);
+  color: var(--mc-ink-muted);
+  letter-spacing: var(--mc-tracking-caption);
+}
+
+.mc-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mc-nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--mc-space-sm);
+  padding: 9px var(--mc-space-md);
+  color: var(--mc-ink-muted);
+  font-size: var(--mc-text-body-sm);
+  font-weight: var(--mc-weight-regular);
+  border-left: 3px solid transparent;
+  transition: background-color var(--mc-duration-fast) var(--mc-easing);
+  white-space: nowrap;
+}
+
+.mc-nav-link:hover {
+  background-color: var(--mc-surface-1);
+  color: var(--mc-ink);
+  text-decoration: none;
+}
+
+.mc-nav-link.is-active {
+  background-color: var(--mc-surface-1);
+  color: var(--mc-ink);
+  font-weight: var(--mc-weight-semibold);
+  border-left-color: var(--mc-primary);
+}
+
+.mc-nav-link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Main Workspace */
+.mc-main {
+  flex: 1;
+  margin-left: var(--mc-sidebar-width);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left var(--mc-duration-base) var(--mc-easing);
+}
+
+.mc-sidebar.is-collapsed ~ .mc-main {
+  margin-left: var(--mc-sidebar-collapsed-width);
+}
+
+.mc-workspace {
+  flex: 1;
+  width: 100%;
+  max-width: var(--mc-max-content-width);
+  padding: var(--mc-space-lg);
+}
+
+/* Inverted Charcoal Footer (per DESIGN-ibm.md) */
+.mc-footer {
+  background-color: var(--mc-inverse-canvas);
+  color: var(--mc-inverse-ink-muted);
+  border-top: 1px solid var(--mc-inverse-surface-1);
+  padding: var(--mc-space-md) var(--mc-space-lg);
+  font-size: var(--mc-text-caption);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mc-space-sm);
+}
+
+.mc-footer strong {
+  color: var(--mc-inverse-ink);
+  font-weight: var(--mc-weight-semibold);
+}
+
+/* Auth Layout (Centered Carbon card on surface-1) */
+.mc-auth-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--mc-surface-1);
+}
+
+.mc-auth-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--mc-space-lg);
+}
+
+.mc-auth-card {
+  width: 100%;
+  max-width: 440px;
+  background-color: var(--mc-canvas);
+  border: 1px solid var(--mc-hairline);
+  padding: var(--mc-space-xl);
+}
+
+/* Sidebar mobile backdrop */
+.mc-sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: var(--mc-header-height) 0 0 0;
+  background-color: rgba(22, 22, 22, 0.45);
+  z-index: calc(var(--mc-z-sidebar) - 1);
+}
+
+.mc-sidebar-backdrop.is-open {
+  display: block;
+}

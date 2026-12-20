@@ -1,0 +1,43 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Auth.Master.cs" Inherits="MediCoreHIS.Web.MasterPages.AuthMaster" %>
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><asp:ContentPlaceHolder ID="TitleContent" runat="server">Đăng nhập — MediCore HIS</asp:ContentPlaceHolder></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="~/Assets/css/tokens.css" rel="stylesheet" runat="server" />
+    <link href="~/Assets/css/reset.css" rel="stylesheet" runat="server" />
+    <link href="~/Assets/css/typography.css" rel="stylesheet" runat="server" />
+    <link href="~/Assets/css/layout.css" rel="stylesheet" runat="server" />
+    <link href="~/Assets/css/components.css" rel="stylesheet" runat="server" />
+    <link href="~/Assets/css/utilities.css" rel="stylesheet" runat="server" />
+    <link href="~/Assets/css/responsive.css" rel="stylesheet" runat="server" />
+</head>
+<body>
+    <form id="authForm" runat="server" class="mc-auth-shell">
+        <header class="mc-header" style="position:static;">
+            <div class="mc-header-left">
+                <a class="mc-brand" href="<%= ResolveUrl("~/Pages/Authentication/Login.aspx") %>">
+                    <span class="mc-brand-mark" aria-hidden="true">M</span>
+                    <span>MediCore <span class="mc-brand-sub">HIS</span></span>
+                </a>
+            </div>
+            <div class="mc-header-right">
+                <span class="mc-caption">Hệ thống Thông tin Bệnh viện — Dữ liệu giả lập</span>
+            </div>
+        </header>
+        <main class="mc-auth-main" id="main-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+        <footer class="mc-footer">
+            <div><strong>MediCore HIS</strong> — Hệ thống quản lý bệnh viện nội bộ (ASP.NET Web Forms .NET 4.8)</div>
+            <div>Chỉ sử dụng dữ liệu tổng hợp / thử nghiệm. Không sử dụng dữ liệu bệnh nhân thực.</div>
+        </footer>
+    </form>
+    <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+    <script src="<%= ResolveUrl("~/Assets/js/app.js") %>"></script>
+</body>
+</html>
