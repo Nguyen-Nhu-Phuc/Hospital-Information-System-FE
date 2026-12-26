@@ -1,0 +1,39 @@
+name: Frontend Web Forms
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: nuget/setup-nuget@v2
+      - uses: microsoft/setup-msbuild@v2
+      - name: Restore
+        run: nuget restore MediCoreHIS.Web.sln
+      - name: Build
+        run: msbuild MediCoreHIS.Web.sln /p:Configuration=Release /m /v:minimal
+      - name: Publish
+        run: msbuild src\MediCoreHIS.Web\MediCoreHIS.Web.csproj /p:Configuration=Release /p:DeployOnBuild=true /p:WebPublishMethod=FileSystem /p:PublishUrl=${{ runner.temp }}\frontend-publish /v:minimal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontend-webforms
+          path: ${{ runner.temp }}\frontend-publish\
+          if-no-files-found: error
+  deploy-azure:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AZURE_FRONTEND_APP_NAME != ''
+    needs: build-windows
+    runs-on: windows-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontend-webforms
+          path: frontend-publish
+      - uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_FRONTEND_APP_NAME }}
+          publish-profile: ${{ secrets.AZURE_FRONTEND_PUBLISH_PROFILE }}
+          package: frontend-publish
