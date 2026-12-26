@@ -1,9 +1,11 @@
 name: Frontend Web Forms
+
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+
 jobs:
   build-windows:
     runs-on: windows-latest
@@ -20,8 +22,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: frontend-webforms
-          path: ${{ runner.temp }}\frontend-publish\
+          path: src/MediCoreHIS.Web/obj/Release/Package/PackageTmp/
           if-no-files-found: error
+
   deploy-azure:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AZURE_FRONTEND_APP_NAME != ''
     needs: build-windows
