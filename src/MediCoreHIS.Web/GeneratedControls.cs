@@ -605,3 +605,46 @@ namespace MediCoreHIS.Web.UserControls
         protected global::System.Web.UI.WebControls.Literal litAllergies;
     }
 }
+
+namespace MediCoreHIS.Web.MasterPages
+{
+    public partial class AuthMaster
+    {
+        protected global::System.Web.UI.WebControls.ContentPlaceHolder TitleContent;
+        protected global::System.Web.UI.WebControls.ContentPlaceHolder MainContent;
+    }
+}
+
+namespace MediCoreHIS.Web.MasterPages
+{
+    public partial class SiteMaster
+    {
+        protected global::System.Web.UI.WebControls.ContentPlaceHolder TitleContent;
+        protected global::System.Web.UI.WebControls.ContentPlaceHolder HeadContent;
+        protected global::System.Web.UI.WebControls.Panel pnlGlobalSearch;
+        protected global::System.Web.UI.WebControls.TextBox txtQuickPatientSearch;
+        protected global::System.Web.UI.WebControls.Button btnQuickPatientSearch;
+        protected global::System.Web.UI.WebControls.Panel pnlDeptMeta;
+        protected global::System.Web.UI.WebControls.Literal litDepartmentLabel;
+        protected global::System.Web.UI.WebControls.Literal litUserEmail;
+        protected global::System.Web.UI.WebControls.Literal litUserRoles;
+        protected global::System.Web.UI.WebControls.LinkButton lnkLogout;
+        protected global::System.Web.UI.WebControls.PlaceHolder phNavReception;
+        protected global::System.Web.UI.WebControls.PlaceHolder phNavPatients;
+        protected global::System.Web.UI.WebControls.PlaceHolder phNavAppointments;
+        protected global::System.Web.UI.WebControls.PlaceHolder phNavQueue;
+        protected global::System.Web.UI.WebControls.PlaceHolder phNavClinical;
+        protected global::System.Web.UI.WebControls.PlaceHolder phNavExam;
+        protected global::System.Web.UI.WebControls.PlaceHolder phNavLab;
+        protected global::System.Web.UI.WebControls.PlaceHolder phNavRadiology;
+        protected global::System.Web.UI.WebControls.PlaceHolder phNavPharmacy;
+        protected global::System.Web.UI.WebControls.PlaceHolder phNavBilling;
+        protected global::System.Web.UI.WebControls.PlaceHolder phNavReports;
+        protected global::System.Web.UI.WebControls.PlaceHolder phNavOrg;
+        protected global::System.Web.UI.WebControls.PlaceHolder phNavIdentity;
+        protected global::System.Web.UI.WebControls.PlaceHolder phNavAudit;
+        protected global::System.Web.UI.WebControls.PlaceHolder phNavHelpdesk;
+        protected global::System.Web.UI.WebControls.ContentPlaceHolder MainContent;
+        protected global::System.Web.UI.WebControls.ContentPlaceHolder ScriptsContent;
+    }
+}
